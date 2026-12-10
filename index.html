@@ -174,7 +174,7 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Riyadh'});
 const safeUrl=u=>{u=String(u||'').trim();return(/^https?:\/\//i.test(u)||/^(\.{1,2}\/)*[\w\-][\w\-\/.]*(\?[\w=&%-]*)?(#[\w-]*)?$/.test(u))?u:'#'};
 const OPEN='2027-01-30';
-const DEMO=/[?&]demo/.test(location.search);
+const DEMO=false;
 function toast(t,ms=1800){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms)}
 async function rpc(fn,args){if(DEMO&&fn==='nay_cli_get')return demoData();if(inPV()&&fn!=='nay_cli_get')throw new Error('Preview mode is read-only');const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:_K,Authorization:'Bearer '+_K,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();const j=t?JSON.parse(t):null;if(j&&j.error){const M={locked:'Too many attempts. Please try again in 10 minutes.',short:'This code is too short.',same:'This code is already used. Choose another one.',denied:'Incorrect code.'};throw new Error(M[j.error]||j.error)}return j}
 const isA=()=>S&&S.role==='admin'&&!inPV();
