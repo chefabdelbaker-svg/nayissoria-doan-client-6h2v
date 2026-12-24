@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khaliat Al Nahl · Works roadmap (indicative)</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4efe3;color:#2b3320}
+header{padding:14px 18px;background:#3d4a2a;color:#f7f1e3;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}
+a.b{color:#3d4a2a;background:#f7f1e3;border-radius:20px;padding:7px 14px;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:6px 18px 40px}
+p{line-height:1.5;max-width:820px}
+.card{background:#fff;border:1px solid #d6cfb8;border-radius:10px;padding:14px 16px;margin:14px 0}
+.card.warn{border-color:#c9a15b;background:#fff8e6}
+label{font-size:14px}input[type=date]{font-size:15px;padding:5px 8px;border:1px solid #b9b08f;border-radius:6px;margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid #d6cfb8;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#e9e2cb;font-size:13px}
+td.n{text-align:center}td.real{background:#fbfaf3;min-width:92px}
+.g{position:relative;height:18px;background:repeating-linear-gradient(90deg,#efe9d6 0,#efe9d6 calc(100%/7 - 1px),#d6cfb8 calc(100%/7 - 1px),#d6cfb8 calc(100%/7));border-radius:4px;min-width:300px}
+.g i{position:absolute;top:0;bottom:0;background:#6c8a3e;border-radius:4px}
+.sm{font-size:13px;color:#5a6144}
+@media(max-width:700px){.hide{display:none}}
+</style></head><body>
+<header><h1>Khaliat Al Nahl · Works roadmap (indicative)</h1><a class="b" href="../technical-points/index.html">Technical points plan</a><a class="b" href="../index.html">Back to your project space</a></header>
+<main>
+<p>This is an <b>indicative roadmap</b> to help you coordinate the trades you have chosen. It follows the logical order of the works and uses typical durations. It is <b>not a commitment</b>: the real dates and deadlines must come from each company. Please ask each one to fill in the two right-hand columns and send them to us, and we will update the roadmap.</p>
+<p>Positions and quantities for every trade are in the <a href="../technical-points/index.html">Technical points plan</a>. Durations are in working days (Sunday to Thursday).</p>
+<div class="card"><label>Works start date <input type="date" id="st" value="2026-12-24"></label> <span class="sm">Change it to the real start date and the table updates.</span></div>
+<div class="card warn" id="res"></div>
+<div style="overflow-x:auto"><table id="t"><thead><tr><th>#</th><th>Trade</th><th>Days</th><th>Indicative start</th><th>Indicative end</th><th class="hide">Gantt <div id="ax" style="display:flex;font-weight:400;font-size:11px;margin-top:4px"></div></th><th>Real start<br><span class="sm">(company)</span></th><th>Real end<br><span class="sm">(company)</span></th><th>Needs first</th></tr></thead><tbody></tbody></table></div>
+<div class="card"><b>How to shorten the schedule</b>
+<ul class="sm" style="font-size:14px;line-height:1.5">
+<li>Let the façade and glazing, the air-conditioning first fix and the joinery run at the same time as the interior trades.</li>
+<li>Order the equipment now: delivery and installation must not wait for the end of the finishes.</li>
+<li>Agree the final list of finishes before the works start, so no trade waits for a decision.</li>
+<li>If needed, open with part of the scope (shop first, apartment later).</li></ul></div>
+</main>
+<script>
+const T=[
+["Demolition and site preparation",3,0,"Work authorisations"],
+["Plumbing and drainage, first fix",6,3,"Demolition"],
+["Electrical, first fix",6,3,"Demolition"],
+["Air conditioning, pipes and power",4,5,"Demolition"],
+["Ceiling and partitions",6,9,"Plumbing, electrical and air conditioning first fix"],
+["Façade and glazing",8,10,"Demolition"],
+["Waterproofing, floors and tiles",8,12,"Plumbing and drainage"],
+["Painting and wall finishes",5,20,"Ceiling, floors and tiles"],
+["Joinery (counter, bench, shelving)",7,20,"Ceiling, measured on site"],
+["Fire safety, IT and CCTV",3,24,"Ceiling, painting"],
+["Equipment delivery and installation",4,27,"Floors, painting, joinery"],
+["Air-conditioning units and final connections",2,27,"Ceiling, painting"],
+["Testing, final connections and cleaning",3,31,"All trades"],
+["Handover and inspection (Civil Defense, Baladiya)",1,34,"Everything above"]
+];
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
+function work(d){const x=new Date(d);while([5,6].includes(x.getDay()))x.setDate(x.getDate()+1);return x}
+function add(start,n){const x=work(start);let c=0;while(c<n){x.setDate(x.getDate()+1);if(![5,6].includes(x.getDay()))c++}return x}
+function draw(){
+ const s=work(new Date(document.getElementById('st').value+'T12:00:00'));
+ const tb=document.querySelector('#t tbody');tb.innerHTML='';const total=Math.max(...T.map(t=>t[1]+t[2]));let end=s;
+ T.forEach((t,i)=>{const a=add(s,t[2]===0?0:t[2]);const st=t[2]===0?s:a;const e=add(s,t[2]+t[1]-1<0?0:t[2]+t[1]-1+ (t[2]===0?1:1)-1+0);
+  const en=add(s,t[2]+t[1]-1+(t[2]===0?0:0));if(en>end)end=en;
+  tb.insertAdjacentHTML('beforeend',`<tr><td class="n">${i+1}</td><td>${t[0]}</td><td class="n">${t[1]}</td><td>${fmt(st)}</td><td>${fmt(en)}</td><td class="hide"><div class="g"><i style="left:${t[2]/total*100}%;width:${t[1]/total*100}%"></i></div></td><td class="real"></td><td class="real"></td><td class="sm">${t[3]}</td></tr>`)});
+ const ax=document.getElementById('ax');ax.innerHTML='';for(let w=0;w<Math.ceil(total/5);w++){const d=add(s,w*5);ax.insertAdjacentHTML('beforeend',`<span style="flex:1;border-left:1px solid #b9b08f;padding-left:2px">${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}</span>`)}
+ const tgt=new Date('2027-01-30T12:00:00'),ram=new Date('2027-02-08T12:00:00');
+ let msg=`With these indicative durations, the works would finish around <b>${fmt(end)} ${end.getFullYear()}</b> (${total} working days from the start date).`;
+ if(end>tgt)msg+=` This is <b>after the 30 January 2027 target</b>`+(end>ram?`, and after the expected start of Ramadan (around 8 February, to confirm)`:``)+`. Opening on time needs the trades to overlap more, or a reduced first scope. Please tell us how you want to proceed.`;
+ else msg+=` This fits the 30 January 2027 target, if every company keeps its dates.`;
+ document.getElementById('res').innerHTML=msg}
+document.getElementById('st').oninput=draw;draw();
+</script></body></html>
